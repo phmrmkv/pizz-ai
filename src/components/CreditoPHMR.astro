@@ -1,4 +1,7 @@
 ---
+import { textos } from '@/idiomas';
+
+const { t, idioma } = textos(Astro.params.idioma);
 // Crédito "Desenvolvido por PHMR Tech Solutions" com o logo animado da PHMR.
 // Copiado do portfólio (phmr.com.br): os 4 blocos do símbolo se montam quando o
 // rodapé aparece na tela e de novo sempre que ele volta; no hover se afastam 2 px.
@@ -29,18 +32,18 @@ const paraFundoEscuro = preparar(logoClaroRaw, 'phmr-para-escuro');
 ---
 
 <a
-  href="https://phmr.com.br/"
+  href={idioma === 'pt' ? 'https://phmr.com.br/' : `https://phmr.com.br/?lang=${idioma}`}
   target="_blank"
   rel="noopener"
   class="phmr-credito"
   data-fundo={fundo}
 >
-  <span class="phmr-texto">Desenvolvido por</span>
+  <span class="phmr-texto">{t('Desenvolvido por')}</span>
   <span class="phmr-logo" data-phmr-ao-ver>
     {fundo !== 'escuro' && <Fragment set:html={paraFundoClaro} />}
     {fundo !== 'claro' && <Fragment set:html={paraFundoEscuro} />}
   </span>
-  <span class="phmr-sr">PHMR Tech Solutions (abre em nova aba)</span>
+  <span class="phmr-sr">{t('PHMR Tech Solutions (abre em nova aba)')}</span>
 </a>
 
 <style is:global>

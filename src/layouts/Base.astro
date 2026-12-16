@@ -1,8 +1,11 @@
 ---
+import { textos, idiomas, locais } from '@/idiomas';
 import '@/styles/global.css';
 import Cabecalho from '@/components/Cabecalho.astro';
 import Rodape from '@/components/Rodape.astro';
 import Dialogos from '@/components/Dialogos.astro';
+
+const { t, local, idioma } = textos(Astro.params.idioma);
 
 interface Props {
   title: string;
@@ -18,7 +21,7 @@ const imagem = new URL('/og-image.png', Astro.site);
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={local.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,7 +51,12 @@ const imagem = new URL('/og-image.png', Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={local.og} />
+    {idiomas.filter((id) => id !== idioma).map((id) => <meta property="og:locale:alternate" content={locais[id].og} />)}
+    {!noindex && idiomas.map((id) => (
+      <link rel="alternate" hreflang={locais[id].lang} href={new URL(locais[id].inicio, Astro.site)} />
+    ))}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
     <meta property="og:site_name" content="Pizz.ai" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -56,7 +64,7 @@ const imagem = new URL('/og-image.png', Astro.site);
     <meta property="og:image" content={imagem} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Pizz.ai: conte quem vai comer e a IA monta o pedido de pizza" />
+    <meta property="og:image:alt" content={t('Pizz.ai: conte quem vai comer e a IA monta o pedido de pizza')} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
@@ -64,7 +72,7 @@ const imagem = new URL('/og-image.png', Astro.site);
     <a
       href="#conteudo"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-[var(--tomate)] focus:px-5 focus:py-3 focus:font-semibold focus:text-[var(--sobre-tomate)]"
-      >Pular para o conteúdo</a
+      >{t('Pular para o conteúdo')}</a
     >
     <Cabecalho base={base} />
     <main id="conteudo" tabindex="-1">

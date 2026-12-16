@@ -1,3 +1,34 @@
+/* ---------- Idioma: links estáticos também funcionam sem JS ---------- */
+const chavePosicao = 'pizzaai-posicao';
+window.addEventListener('pageshow', async () => {
+  try {
+    const salvo = sessionStorage.getItem(chavePosicao);
+    sessionStorage.removeItem(chavePosicao);
+    if (!salvo) return;
+    const { destino, y } = JSON.parse(salvo);
+    if (destino !== location.href || !Number.isFinite(y)) return;
+    await document.fonts.ready;
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }));
+  } catch { /* Sem armazenamento, o navegador segue a âncora. */ }
+});
+
+document.querySelectorAll<HTMLAnchorElement>('a[data-idioma]').forEach((link) => {
+  const atualizar = () => {
+    link.search = location.search;
+    link.hash = location.hash;
+  };
+  atualizar();
+  window.addEventListener('hashchange', atualizar);
+  link.addEventListener('click', (event) => {
+    atualizar();
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+    if (link.href === location.href) { event.preventDefault(); return; }
+    try {
+      sessionStorage.setItem(chavePosicao, JSON.stringify({ destino: link.href, y: window.scrollY }));
+    } catch { /* Os links funcionam mesmo sem armazenamento. */ }
+  });
+});
+
 // Interações da página (docs/transicoes.md). Tudo aqui é melhoria: se este arquivo
 // não carregar, a página continua legível com âncoras e CSS puros.
 
@@ -166,7 +197,7 @@ if (demo) {
   const mostrar = (etapa: number) => alvos.forEach((el) => el.classList.toggle('visto', Number(el.dataset.passo) <= etapa));
   const rotulo = () => {
     if (!controle) return;
-    controle.textContent = estado === 'rodando' ? 'Pausar' : estado === 'pausada' ? 'Continuar' : 'Ver de novo';
+    controle.textContent = (estado === 'rodando' ? controle.dataset.pausar : estado === 'pausada' ? controle.dataset.continuar : controle.dataset.repetir) ?? '';
   };
   const agendar = () => {
     if (proximo >= intervalos.length) {
@@ -201,7 +232,8 @@ if (demo) {
           iniciar();
         }
       },
-      { threshold: 0.35 },
+      // A conversa traduzida e o resumo ficam empilhados no celular.
+      { threshold: Math.min(0.35, window.innerHeight / (2 * demo.offsetHeight)) },
     );
     io.observe(demo);
     controle?.addEventListener('click', () => {

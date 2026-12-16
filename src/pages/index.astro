@@ -1,55 +1,58 @@
 ---
+import { textos } from '@/idiomas';
 import Base from '@/layouts/Base.astro';
 import Pizza from '@/components/Pizza.astro';
 
+const { t } = textos(Astro.params.idioma);
+
 const passos = [
-  { t: 'Você conta como vai ser', d: 'Quantas pessoas são, quem não come carne, o que não pode levar e quanto quer gastar. Escreva do jeito que falaria.' },
-  { t: 'A Pizz.ai sugere', d: 'Ela propõe tamanho e sabores para o grupo e explica por que escolheu cada um.' },
-  { t: 'Você ajusta na conversa', d: 'Mudou de ideia? Diga “tira a calabresa” ou “quero mais barato” e o resumo do pedido muda na hora.' },
-  { t: 'O pedido vai para a pizzaria', d: 'A Pizz.ai vai procurar pizzarias perto de vocês e, com o resumo conferido, enviar o pedido para a que você escolher e avisar quando ela responder.' },
+  { t: t('Você conta como vai ser'), d: t('Quantas pessoas são, quem não come carne, o que não pode levar e quanto quer gastar. Escreva do jeito que falaria.') },
+  { t: t('A Pizz.ai sugere'), d: t('Ela propõe tamanho e sabores para o grupo e explica por que escolheu cada um.') },
+  { t: t('Você ajusta na conversa'), d: t('Mudou de ideia? Diga “tira a calabresa” ou “quero mais barato” e o resumo do pedido muda na hora.') },
+  { t: t('O pedido vai para a pizzaria'), d: t('A Pizz.ai vai procurar pizzarias perto de vocês e, com o resumo conferido, enviar o pedido para a que você escolher e avisar quando ela responder.') },
 ];
 
 const recursos = [
-  { t: 'Calcula quanto pedir', d: 'Tamanho e quantidade saem do número de pessoas, sem você fazer conta de fatias.' },
-  { t: 'Divide meio a meio', d: 'Cada metade com um sabor, para ninguém do grupo ficar sem opção.' },
-  { t: 'Respeita restrições', d: 'Sem carne, sem cebola, sem lactose: o que você disser vira regra na sugestão.' },
-  { t: 'Segura o orçamento', d: 'Você diz o limite e a sugestão tenta caber nele, trocando sabor ou tamanho se precisar.' },
-  { t: 'Lembra do que vocês gostam', d: 'Preferências guardadas só se você quiser, para o próximo pedido começar adiantado.' },
-  { t: 'Envia o pedido', d: 'Com o resumo fechado, vai enviar o pedido para a pizzaria que você escolher, sem você copiar nada.' },
+  { t: t('Calcula quanto pedir'), d: t('Tamanho e quantidade saem do número de pessoas, sem você fazer conta de fatias.') },
+  { t: t('Divide meio a meio'), d: t('Cada metade com um sabor, para ninguém do grupo ficar sem opção.') },
+  { t: t('Respeita restrições'), d: t('Sem carne, sem cebola, sem lactose: o que você disser vira regra na sugestão.') },
+  { t: t('Segura o orçamento'), d: t('Você diz o limite e a sugestão tenta caber nele, trocando sabor ou tamanho se precisar.') },
+  { t: t('Lembra do que vocês gostam'), d: t('Preferências guardadas só se você quiser, para o próximo pedido começar adiantado.') },
+  { t: t('Envia o pedido'), d: t('Com o resumo fechado, vai enviar o pedido para a pizzaria que você escolher, sem você copiar nada.') },
 ];
 
 const duvidas = [
-  { p: 'Já dá para pedir pela Pizz.ai?', r: 'Não. O produto está em desenvolvimento e ainda não abre para uso. Esta página é uma demonstração do que ele vai fazer.' },
-  { p: 'A IA envia o pedido sozinha?', r: 'Não. O pedido só segue para a pizzaria depois que você conferir o resumo e confirmar.' },
-  { p: 'Quais pizzarias vão aceitar pedidos?', r: 'Ainda não há pizzarias parceiras. A ideia é que o pedido vá para a pizzaria que você escolher, mas como isso vai funcionar ainda está sendo definido.' },
-  { p: 'E se eu tiver alergia?', r: 'A Pizz.ai usa o que você informa para sugerir sabores, mas não substitui a conferência dos ingredientes com a pizzaria. Em caso de alergia, confirme sempre com ela.' },
-  { p: 'Esta página guarda meus dados?', r: 'Não. Os botões desta demonstração só abrem avisos e nada do que você digitar é enviado ou guardado.' },
+  { p: t('Já dá para pedir pela Pizz.ai?'), r: t('Não. O produto está em desenvolvimento e ainda não abre para uso. Esta página é uma demonstração do que ele vai fazer.') },
+  { p: t('A IA envia o pedido sozinha?'), r: t('Não. O pedido só segue para a pizzaria depois que você conferir o resumo e confirmar.') },
+  { p: t('Quais pizzarias vão aceitar pedidos?'), r: t('Ainda não há pizzarias parceiras. A ideia é que o pedido vá para a pizzaria que você escolher, mas como isso vai funcionar ainda está sendo definido.') },
+  { p: t('E se eu tiver alergia?'), r: t('A Pizz.ai usa o que você informa para sugerir sabores, mas não substitui a conferência dos ingredientes com a pizzaria. Em caso de alergia, confirme sempre com ela.') },
+  { p: t('Esta página guarda meus dados?'), r: t('Não. Os botões desta demonstração só abrem avisos e nada do que você digitar é enviado ou guardado.') },
 ];
 ---
 
 <Base
-  title="Pizz.ai | Pizza para todo mundo, pedida numa conversa só"
-  description="Projeto em desenvolvimento: a Pizz.ai conversa com você, sugere sabores e tamanhos, divide meio a meio e vai enviar o pedido para a pizzaria que você escolher. Esta página é uma demonstração."
+  title={t('Pizz.ai | Pizza para todo mundo, pedida numa conversa só')}
+  description={t('Projeto em desenvolvimento: a Pizz.ai conversa com você, sugere sabores e tamanhos, divide meio a meio e vai enviar o pedido para a pizzaria que você escolher. Esta página é uma demonstração.')}
 >
   <section class="hero" id="inicio" style="scroll-margin-top: 0">
     <div class="contido hero-grade">
       <div>
-        <h1>Pizza para todo mundo, pedida numa conversa só.</h1>
+        <h1>{t('Pizza para todo mundo, pedida numa conversa só.')}</h1>
         <p class="hero-texto">
-          Você conta quantas pessoas são, o que não pode entrar e quanto quer gastar. A Pizz.ai vai sugerir sabores e tamanhos, dividir meio a meio e enviar o pedido para a pizzaria que você escolher.
+          {t('Você conta quantas pessoas são, o que não pode entrar e quanto quer gastar. A Pizz.ai vai sugerir sabores e tamanhos, dividir meio a meio e enviar o pedido para a pizzaria que você escolher.')}
         </p>
         <div class="hero-acoes">
-          <button type="button" class="botao botao-primario" data-abrir="dlg-aviso">Quero testar</button>
-          <a class="botao botao-contorno" href="#exemplo">Ver uma conversa de exemplo</a>
+          <button type="button" class="botao botao-primario" data-abrir="dlg-aviso">{t('Quero testar')}</button>
+          <a class="botao botao-contorno" href="#exemplo">{t('Ver uma conversa de exemplo')}</a>
         </div>
-        <p class="hero-nota">Em desenvolvimento: ainda não é possível fazer pedidos.</p>
+        <p class="hero-nota">{t('Em desenvolvimento: ainda não é possível fazer pedidos.')}</p>
       </div>
       <div class="hero-pizza">
-        <Pizza id="hero" esq="calabresa" dir="marguerita" rotulo="Pizza dividida meio a meio: calabresa de um lado, marguerita do outro" />
-        <span class="nota-pizza n1" aria-hidden="true">somos 4</span>
-        <span class="nota-pizza n2" aria-hidden="true">sem cebola</span>
-        <span class="nota-pizza n3" aria-hidden="true">até R$ 120</span>
-        <span class="nota-pizza n4" aria-hidden="true">meio a meio</span>
+        <Pizza id="hero" esq="calabresa" dir="marguerita" rotulo={t('Pizza dividida meio a meio: calabresa de um lado, marguerita do outro')} />
+        <span class="nota-pizza n1" aria-hidden="true">{t('somos 4')}</span>
+        <span class="nota-pizza n2" aria-hidden="true">{t('sem cebola')}</span>
+        <span class="nota-pizza n3" aria-hidden="true">{t('até R$ 120')}</span>
+        <span class="nota-pizza n4" aria-hidden="true">{t('meio a meio')}</span>
       </div>
     </div>
   </section>
@@ -57,62 +60,62 @@ const duvidas = [
   <section class="secao secao-alt" id="exemplo" aria-labelledby="t-exemplo" tabindex="-1">
     <div class="contido">
       <div data-reveal>
-        <h2 class="titulo-secao" id="t-exemplo">Uma conversa vira um pedido</h2>
+        <h2 class="titulo-secao" id="t-exemplo">{t('Uma conversa vira um pedido')}</h2>
         <p class="secao-intro">
-          Veja como seria. À esquerda, o que a pessoa escreve; à direita, o resumo se montando sozinho.
+          {t('Veja como seria. À esquerda, o que a pessoa escreve; à direita, o resumo se montando sozinho.')}
         </p>
       </div>
 
       <div class="demo demo-moldura" data-demo data-reveal style="--i: 1">
         <div class="demo-topo">
-          <span class="selo-exemplo">Exemplo</span>
-          <p>Conversa ilustrativa. A pizzaria, a nota e as avaliações são fictícias; não é um pedido real.</p>
+          <span class="selo-exemplo">{t('Exemplo')}</span>
+          <p>{t('Conversa ilustrativa. A pizzaria, a nota e as avaliações são fictícias; não é um pedido real.')}</p>
         </div>
 
-        <ol class="conversa" aria-label="Conversa de exemplo">
-          <li class="msg msg-eu" data-passo="1"><span class="sr-only">Você: </span>Somos 4. Um não come carne e a gente quer gastar até R$ 120.</li>
-          <li class="msg msg-ia" data-passo="2"><span class="sr-only">Pizz.ai: </span>Fechado. Para 4 pessoas, uma <strong>grande</strong> já serve, e dá para dividir sem deixar o vegetariano de fora. Pode ser meio a meio?</li>
-          <li class="msg msg-eu" data-passo="3"><span class="sr-only">Você: </span>Pode. Ninguém aqui gosta de cebola.</li>
-          <li class="msg msg-ia" data-passo="4"><span class="sr-only">Pizz.ai: </span>Sugestão: grande, meio <strong>calabresa</strong> sem cebola e meio <strong>marguerita</strong>. A marguerita é a metade sem carne. Cabe no limite que você passou.</li>
+        <ol class="conversa" aria-label={t('Conversa de exemplo')}>
+          <li class="msg msg-eu" data-passo="1"><span class="sr-only">{t('Você:')} </span>{t('Somos 4. Um não come carne e a gente quer gastar até R$ 120.')}</li>
+          <li class="msg msg-ia" data-passo="2"><span class="sr-only">Pizz.ai: </span>{t('Fechado. Para 4 pessoas, uma')} <strong>{t('grande')}</strong> {t('já serve, e dá para dividir sem deixar o vegetariano de fora. Pode ser meio a meio?')}</li>
+          <li class="msg msg-eu" data-passo="3"><span class="sr-only">{t('Você:')} </span>{t('Pode. Ninguém aqui gosta de cebola.')}</li>
+          <li class="msg msg-ia" data-passo="4"><span class="sr-only">Pizz.ai: </span>{t('Sugestão: grande, meio')} <strong>{t('calabresa')}</strong> {t('sem cebola e meio')} <strong>{t('marguerita')}</strong>{t('. A marguerita é a metade sem carne. Cabe no limite que você passou.')}</li>
           <li class="msg msg-ia msg-cartao" data-passo="5">
-            <span class="sr-only">Pizz.ai: </span>Achei uma pizzaria perto de vocês que faz meio a meio e está aberta agora:
+            <span class="sr-only">Pizz.ai: </span>{t('Achei uma pizzaria perto de vocês que faz meio a meio e está aberta agora:')}
             <div class="cartao-pizzaria">
-              <p class="cp-nome">Forno da Esquina <span class="cp-ficticia">(fictícia)</span></p>
-              <p class="cp-nota"><svg class="cp-estrela" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor"></path></svg><strong aria-hidden="true">4,89</strong><span class="sr-only">Nota 4,89 de 5. </span><span>1.500 avaliações</span></p>
+              <p class="cp-nome">Forno da Esquina <span class="cp-ficticia">{t('(fictícia)')}</span></p>
+              <p class="cp-nota"><svg class="cp-estrela" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor"></path></svg><strong aria-hidden="true">{t('4,89')}</strong><span class="sr-only">{t('Nota 4,89 de 5.')} </span><span>{t('1.500 avaliações')}</span></p>
               <ul class="cp-dados">
-                <li>1,2 km de vocês</li>
-                <li>Entrega em 25 a 35 min</li>
-                <li>Aberta agora</li>
-                <li>Faz meio a meio</li>
+                <li>{t('1,2 km de vocês')}</li>
+                <li>{t('Entrega em 25 a 35 min')}</li>
+                <li>{t('Aberta agora')}</li>
+                <li>{t('Faz meio a meio')}</li>
               </ul>
             </div>
           </li>
-          <li class="msg msg-eu" data-passo="6"><span class="sr-only">Você: </span>Serve. Pode pedir lá.</li>
-          <li class="msg msg-ia" data-passo="7"><span class="sr-only">Pizz.ai: </span>Pedido enviado para a Forno da Esquina. Quando ela confirmar, eu aviso por aqui.</li>
+          <li class="msg msg-eu" data-passo="6"><span class="sr-only">{t('Você:')} </span>{t('Serve. Pode pedir lá.')}</li>
+          <li class="msg msg-ia" data-passo="7"><span class="sr-only">Pizz.ai: </span>{t('Pedido enviado para a Forno da Esquina. Quando ela confirmar, eu aviso por aqui.')}</li>
         </ol>
 
         <div class="demo-resumo">
           <div class="resumo-pizza">
-            <Pizza id="demo" esq="calabresa" dir="marguerita" etapas rotulo="Pizza grande, meio calabresa e meio marguerita" />
+            <Pizza id="demo" esq="calabresa" dir="marguerita" etapas rotulo={t('Pizza grande, meio calabresa e meio marguerita')} />
           </div>
-          <h3>Resumo do pedido</h3>
+          <h3>{t('Resumo do pedido')}</h3>
           <dl class="resumo-lista">
-            <div data-passo="1"><dt>Pessoas</dt><dd>4</dd></div>
-            <div data-passo="1"><dt>Orçamento</dt><dd>até R$ 120</dd></div>
-            <div data-passo="3"><dt>Restrições</dt><dd>1 sem carne, sem cebola</dd></div>
-            <div data-passo="4"><dt>Tamanho</dt><dd>Grande, 8 fatias</dd></div>
-            <div data-passo="4"><dt>Metade 1</dt><dd>Calabresa, sem cebola</dd></div>
-            <div data-passo="4"><dt>Metade 2</dt><dd>Marguerita</dd></div>
-            <div data-passo="5"><dt>Pizzaria</dt><dd>Forno da Esquina (fictícia)</dd></div>
-            <div data-passo="5"><dt>Entrega estimada</dt><dd>25 a 35 min</dd></div>
-            <div class="resumo-situacao sit-a" data-passo="4"><dt>Situação</dt><dd>Aguardando sua confirmação</dd></div>
-            <div class="resumo-situacao sit-b" data-passo="7"><dt>Situação</dt><dd>Enviado à pizzaria (exemplo)</dd></div>
+            <div data-passo="1"><dt>{t('Pessoas')}</dt><dd>4</dd></div>
+            <div data-passo="1"><dt>{t('Orçamento')}</dt><dd>{t('até R$ 120')}</dd></div>
+            <div data-passo="3"><dt>{t('Restrições')}</dt><dd>{t('1 sem carne, sem cebola')}</dd></div>
+            <div data-passo="4"><dt>{t('Tamanho')}</dt><dd>{t('Grande, 8 fatias')}</dd></div>
+            <div data-passo="4"><dt>{t('Metade 1')}</dt><dd>{t('Calabresa, sem cebola')}</dd></div>
+            <div data-passo="4"><dt>{t('Metade 2')}</dt><dd>{t('Marguerita')}</dd></div>
+            <div data-passo="5"><dt>{t('Pizzaria')}</dt><dd>{t('Forno da Esquina (fictícia)')}</dd></div>
+            <div data-passo="5"><dt>{t('Entrega estimada')}</dt><dd>{t('25 a 35 min')}</dd></div>
+            <div class="resumo-situacao sit-a" data-passo="4"><dt>{t('Situação')}</dt><dd>{t('Aguardando sua confirmação')}</dd></div>
+            <div class="resumo-situacao sit-b" data-passo="7"><dt>{t('Situação')}</dt><dd>{t('Enviado à pizzaria (exemplo)')}</dd></div>
           </dl>
         </div>
 
         <div class="demo-acoes">
-          <span>Tudo acima é inventado para a demonstração, inclusive a pizzaria.</span>
-          <button type="button" class="botao botao-contorno botao-pequeno" data-demo-controle hidden>Pausar</button>
+          <span>{t('Tudo acima é inventado para a demonstração, inclusive a pizzaria.')}</span>
+          <button type="button" class="botao botao-contorno botao-pequeno" data-demo-controle data-repetir={t('Ver de novo')} data-pausar={t('Pausar')} data-continuar={t('Continuar')} hidden>{t('Pausar')}</button>
         </div>
       </div>
     </div>
@@ -121,7 +124,7 @@ const duvidas = [
   <section class="secao" id="como-funciona" aria-labelledby="t-como" tabindex="-1">
     <div class="contido">
       <div data-reveal>
-        <h2 class="titulo-secao" id="t-como">Quatro passos, todos numa conversa</h2>
+        <h2 class="titulo-secao" id="t-como">{t('Quatro passos, todos numa conversa')}</h2>
       </div>
       <ol class="passos">
         {passos.map((p, i) => (
@@ -138,8 +141,8 @@ const duvidas = [
   <section class="secao secao-alt" id="o-que-faz" aria-labelledby="t-faz" tabindex="-1">
     <div class="contido">
       <div data-reveal>
-        <h2 class="titulo-secao" id="t-faz">O que a Pizz.ai resolve por você</h2>
-        <p class="secao-intro">A parte chata de pedir pizza em grupo: quem come o quê, quanto pedir e quanto vai ficar.</p>
+        <h2 class="titulo-secao" id="t-faz">{t('O que a Pizz.ai resolve por você')}</h2>
+        <p class="secao-intro">{t('A parte chata de pedir pizza em grupo: quem come o quê, quanto pedir e quanto vai ficar.')}</p>
       </div>
       <ul class="recursos">
         {recursos.map((r, i) => (
@@ -162,7 +165,7 @@ const duvidas = [
   <section class="secao" id="duvidas" aria-labelledby="t-duvidas" tabindex="-1">
     <div class="contido">
       <div data-reveal>
-        <h2 class="titulo-secao" id="t-duvidas">Perguntas frequentes</h2>
+        <h2 class="titulo-secao" id="t-duvidas">{t('Perguntas frequentes')}</h2>
       </div>
       <div class="faq" data-reveal style="--i: 1">
         {duvidas.map((d) => (
@@ -180,9 +183,9 @@ const duvidas = [
       <Pizza id="final" esq="calabresa" dir="marguerita" />
     </div>
     <div class="contido">
-      <h2 id="t-final">A Pizz.ai ainda está no forno.</h2>
-      <p>Não há data para abrir. A lista de espera abaixo é só uma demonstração: o e-mail digitado não é enviado nem guardado.</p>
-      <button type="button" class="botao botao-claro" data-abrir="dlg-lista">Entrar na lista de espera</button>
+      <h2 id="t-final">{t('A Pizz.ai ainda está no forno.')}</h2>
+      <p>{t('Não há data para abrir. A lista de espera abaixo é só uma demonstração: o e-mail digitado não é enviado nem guardado.')}</p>
+      <button type="button" class="botao botao-claro" data-abrir="dlg-lista">{t('Entrar na lista de espera')}</button>
     </div>
   </section>
 </Base>

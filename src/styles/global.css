@@ -117,8 +117,7 @@
   p { text-wrap: pretty; }
 }
 
-.contido { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
-@media (min-width: 768px) { .contido { padding-inline: 32px; } }
+.contido { --margem: clamp(0.75rem, 2.5vw, 4rem); width: min(100% - 2 * var(--margem), 170rem); margin-inline: auto; }
 
 /* ------- Faixa de aviso e cabeçalho ------- */
 .faixa-dev {
@@ -154,7 +153,7 @@ a:hover > .logo .fatia { transform: translate(1.5px, -1.5px); }
 .nav a:hover { color: var(--tinta); background: var(--fundo-2); }
 .nav a[aria-current="true"] { color: var(--tinta); box-shadow: inset 0 -2px 0 var(--tomate); border-radius: 0; }
 .cabecalho-acoes { display: flex; align-items: center; gap: 6px; margin-left: auto; }
-@media (min-width: 880px) {
+@media (min-width: 1040px) {
   .nav { display: flex; }
   .cabecalho-acoes { margin-left: 8px; }
   .menu-botao { display: none !important; }
@@ -178,7 +177,7 @@ a:hover > .logo .fatia { transform: translate(1.5px, -1.5px); }
 .menu-painel a { display: flex; align-items: center; min-height: 48px; padding-inline: 4px; color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 1.1rem; border-bottom: 1px solid var(--linha); }
 .menu-painel a:last-child { border-bottom: 0; }
 @keyframes menu-entra { from { opacity: 0; transform: translateY(-6px); } }
-@media (min-width: 880px) { .menu-painel { display: none !important; } }
+@media (min-width: 1040px) { .menu-painel { display: none !important; } }
 
 /* ------- Botões ------- */
 .botao {
@@ -393,3 +392,16 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* Sem JS: botões que dependem de script somem e o menu vira uma lista simples */
 html:not(.js) [data-abrir], html:not(.js) [data-tema-botao], html:not(.js) .menu-botao { display: none; }
+
+.idiomas { display: flex; gap: 2px; margin-right: 0.25rem; }
+.idiomas a {
+  display: grid; place-items: center; min-width: 2.125rem; min-height: 44px;
+  font-size: 0.875rem; font-weight: 700; text-decoration: none; color: var(--tinta);
+}
+.idiomas a[aria-current], .idiomas a:hover { box-shadow: inset 0 -3px 0 var(--tomate); }
+@media (max-width: 499px) {
+  .cabecalho-acoes { gap: .125rem; }
+  .cabecalho-acoes .botao-pequeno { display: none; }
+  .idiomas { gap: 0; margin: 0; }
+  .idiomas a { min-width: 1.875rem; }
+}

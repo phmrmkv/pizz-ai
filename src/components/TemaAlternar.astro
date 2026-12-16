@@ -1,10 +1,13 @@
 ---
+import { textos } from '@/idiomas';
+
+const { t } = textos(Astro.params.idioma);
 interface Props {
   rotuloEscuro?: string;
   rotuloClaro?: string;
 }
 
-const { rotuloEscuro = 'Mudar para o tema escuro', rotuloClaro = 'Mudar para o tema claro' } = Astro.props;
+const { rotuloEscuro = t('Mudar para o tema escuro'), rotuloClaro = t('Mudar para o tema claro') } = Astro.props;
 ---
 
 <button

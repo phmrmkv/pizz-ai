@@ -1,6 +1,9 @@
 ---
+import { textos, idiomas, locais } from '@/idiomas';
 import Logo from './Logo.astro';
 import TemaAlternar from './TemaAlternar.astro';
+
+const { t, idioma } = textos(Astro.params.idioma);
 
 interface Props {
   /** Na 404 os links apontam para a página inicial */
@@ -8,34 +11,47 @@ interface Props {
 }
 const { base = '' } = Astro.props;
 const links = [
-  { href: `${base}#exemplo`, texto: 'Exemplo' },
-  { href: `${base}#como-funciona`, texto: 'Como funciona' },
-  { href: `${base}#o-que-faz`, texto: 'O que faz' },
-  { href: `${base}#duvidas`, texto: 'Dúvidas' },
+  { href: `${base}#exemplo`, texto: t('Exemplo') },
+  { href: `${base}#como-funciona`, texto: t('Como funciona') },
+  { href: `${base}#o-que-faz`, texto: t('O que faz') },
+  { href: `${base}#duvidas`, texto: t('Dúvidas') },
 ];
 ---
 
 <div class="faixa-dev" role="note">
-  <strong>Projeto em desenvolvimento.</strong> Esta página é uma demonstração.
+  <strong>{t('Projeto em desenvolvimento.')}</strong> {t('Esta página é uma demonstração.')}
 </div>
 <header class="cabecalho" data-cabecalho>
   <div class="contido cabecalho-linha">
     <a href={base || '#inicio'} class="inline-flex min-h-11 items-center">
       <Logo />
     </a>
-    <nav class="nav" aria-label="Seções" data-nav>
+    <nav class="nav" aria-label={t('Seções')} data-nav>
       {links.map((l) => <a href={l.href}>{l.texto}</a>)}
     </nav>
     <div class="cabecalho-acoes">
-      <button type="button" class="botao botao-primario botao-pequeno" data-abrir="dlg-aviso">Quero testar</button>
+      <button type="button" class="botao botao-primario botao-pequeno" data-abrir="dlg-aviso">{t('Quero testar')}</button>
+      <nav class="idiomas" aria-label={t('Idioma')}>
+        {idiomas.map((id) => (
+          <a
+            data-idioma={id}
+            href={!base ? locais[id].inicio : id === 'pt' ? '/404.html' : locais[id].inicio + '404/'}
+            hreflang={locais[id].lang}
+            lang={locais[id].lang}
+            aria-label={locais[id].nome}
+            aria-current={id === idioma ? 'page' : undefined}
+            title={locais[id].nome}
+          >{id.toUpperCase()}</a>
+        ))}
+      </nav>
       <TemaAlternar />
-      <button type="button" class="icone-botao menu-botao" aria-expanded="false" aria-controls="menu-painel" aria-label="Menu" data-menu-botao>
+      <button type="button" class="icone-botao menu-botao" aria-expanded="false" aria-controls="menu-painel" aria-label={t('Menu')} data-menu-botao>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
       </button>
     </div>
   </div>
   <div class="menu-painel" id="menu-painel" data-menu-painel>
-    <nav class="contido" aria-label="Seções (menu do celular)">
+    <nav class="contido" aria-label={t('Seções (menu do celular)')}>
       {links.map((l) => <a href={l.href}>{l.texto}</a>)}
     </nav>
   </div>

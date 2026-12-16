@@ -1,14 +1,17 @@
 ---
+import { textos } from '@/idiomas';
 import Base from '@/layouts/Base.astro';
+
+const { t, local } = textos(Astro.params.idioma);
 ---
 
-<Base title="Página não encontrada | Pizz.ai" description="Esta página não existe. Volte para o início da Pizz.ai." noindex base="/">
+<Base title={t('Página não encontrada | Pizz.ai')} description={t('Esta página não existe. Volte para o início da Pizz.ai.')} noindex base={local.inicio}>
   <section class="pagina-404">
     <div class="contido">
-      <h1>Essa fatia não está aqui.</h1>
-      <p>O endereço que você abriu não existe nesta demonstração. Volte ao início para ver como a Pizz.ai monta um pedido.</p>
+      <h1>{t('Essa fatia não está aqui.')}</h1>
+      <p>{t('O endereço que você abriu não existe nesta demonstração. Volte ao início para ver como a Pizz.ai monta um pedido.')}</p>
       <div class="hero-acoes">
-        <a class="botao botao-primario" href="/">Voltar ao início</a>
+        <a class="botao botao-primario" href={local.inicio}>{t('Voltar ao início')}</a>
       </div>
     </div>
   </section>

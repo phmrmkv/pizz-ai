@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://pizzai.phmr.com.br',
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (pagina) => !pagina.includes('/404') })],
   vite: {
     plugins: [tailwindcss()],
   },

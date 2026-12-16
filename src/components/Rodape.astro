@@ -1,12 +1,15 @@
 ---
+import { textos } from '@/idiomas';
 import Logo from './Logo.astro';
 import CreditoPHMR from './CreditoPHMR.astro';
+
+const { t, local } = textos(Astro.params.idioma);
 ---
 
 <footer class="rodape">
   <div class="contido">
-    <a href="/" class="rodape-logo inline-flex min-h-11 items-center"><Logo /></a>
-    <p>Produto em desenvolvimento pela PHMR Tech Solutions. Esta página é uma demonstração.</p>
+    <a href={local.inicio} class="rodape-logo inline-flex min-h-11 items-center"><Logo /></a>
+    <p>{t('Produto em desenvolvimento pela PHMR Tech Solutions. Esta página é uma demonstração.')}</p>
     <div class="rodape-credito"><CreditoPHMR fundo="escuro" /></div>
   </div>
 </footer>

@@ -1,0 +1,10 @@
+---
+import Pagina from '../index.astro';
+import { idiomas } from '@/idiomas';
+
+export function getStaticPaths() {
+  return idiomas.filter((idioma) => idioma !== 'pt').map((idioma) => ({ params: { idioma } }));
+}
+---
+
+<Pagina />
