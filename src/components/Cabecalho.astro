@@ -41,7 +41,10 @@ const links = [
             aria-label={locais[id].nome}
             aria-current={id === idioma ? 'page' : undefined}
             title={locais[id].nome}
-          >{id.toUpperCase()}</a>
+          >
+            <img src={`/idiomas/${id}.svg`} width="16" height="12" alt="" />
+            {id.toUpperCase()}
+          </a>
         ))}
       </nav>
       <TemaAlternar />
